@@ -1,0 +1,362 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background: rgb(0 17 73);
+    color: white;
+}
+
+#container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    height: 100vh;
+}
+
+#mainHeading {
+    font-size: 7rem;
+    margin-bottom: 2rem;
+}
+
+#inputFields {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+}
+
+#errorMsg {
+    margin-top: 10px;
+    color: red;
+    font-size: 1.2rem;
+}
+
+#inputFields input {
+    width: 40rem;
+    height: 3rem;
+    font-size: 1.3rem;
+    padding: 1.5rem 3rem;
+    background: transparent;
+    border: none;
+    border-radius: 0.8rem;
+    color: white;
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+    transition: all 0.3s ease;
+}
+
+#inputFields input:focus {
+    outline: none;
+    box-shadow: 0 0 12px rgba(0, 255, 255, 0.8);
+}
+
+#inputFields input::placeholder {
+    color: rgba(200, 200, 255, 0.7);
+}
+
+.btn {
+    width: 2.5rem;
+    height: 2.5rem;
+    /* padding: 0.7rem 0rem; */
+    font-size: 1rem;
+    background: rgb(0 17 73);
+    color: white;
+    border-radius: 100%;
+    cursor: pointer;
+    border: 2px solid white;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    background: rgb(4, 16, 57);
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.8);
+}
+
+#tasks {
+    overflow-y: auto;
+    height: 20rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+    /* 👈 yeh centre align karega */
+}
+.taskBar {
+    width: 45vw;
+    max-width: 600px;
+    min-width: 260px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin: 1rem auto;
+    flex-wrap: wrap; /* ✅ small screens ke liye wrap allow */
+}
+
+
+.sortContainer {
+    margin: 10px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 0 0 auto;
+}
+
+#taskSort {
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+}
+
+.taskBar h2 {
+    flex: 1;
+    text-align: center;
+    font-size: 2rem;
+}
+
+#taskFilter {
+    background: linear-gradient(135deg, #11998e, #38ef7d);
+    /* Green gradient */
+    color: #fff;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 12px;
+    outline: none;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    flex: 0 0 auto;
+}
+
+/* Hover Effect */
+#taskFilter:hover {
+    background: linear-gradient(135deg, #0c7b74, #2ecc71);
+    transform: scale(1.05);
+}
+
+/* Dropdown options */
+#taskFilter option {
+    background: #fff;
+    color: #333;
+    font-weight: normal;
+}
+
+.task {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    /* left flexible, right fixed */
+    align-items: start;
+    gap: 12px;
+    background: rgb(50, 50, 118);
+    width: 45vw;
+    /* viewport ka 45% */
+    max-width: 600px;
+    /* zyada se zyada 600px */
+    min-width: 280px;
+    padding: 0.7rem 1rem;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    border-radius: 0.8rem;
+    margin-top: 1rem;
+}
+
+.checkbox-container {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    /* 👈 start ki jagah center */
+    column-gap: 10px;
+    min-width: 0;
+}
+
+.checkbox-container .taskDesc {
+    font-size: 1.5rem;
+    white-space: normal;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    /* 👈 handles long unbroken strings */
+    line-height: 1.35;
+    min-width: 0;
+}
+
+.checkbox-container input {
+    display: none;
+}
+
+.checkmark {
+    width: 20px;
+    height: 20px;
+    display: inline-block;
+    border: 2px solid white;
+    background: transparent;
+    border-radius: 4px;
+    position: relative;
+    cursor: pointer;
+}
+
+.checkbox-container input:checked+.checkmark {
+    background: rgb(19, 19, 87);
+    border-color: rgb(19, 19, 87);
+}
+
+.checkbox-container input:checked+.checkmark::after {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 1px;
+    width: 5px;
+    height: 10px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.buttonDiv {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+    /* 👈 buttons ki width fixed rahe */
+}
+
+.buttonDiv .btn {
+    flex: 0 0 auto;
+}
+
+.editBtn:disabled {
+    background: gray;
+    /* Background change */
+    cursor: not-allowed;
+    /* Cursor change */
+    opacity: 0.6;
+    /* Thoda fade look */
+}
+
+.editBtn:disabled:hover {
+    box-shadow: none !important;
+}
+
+.NoTaskMsg {
+    width: 45vw;
+    height: 40vh;
+    display: flex;
+    align-items: center;
+    /* vertical center */
+    justify-content: center;
+    /* horizontal center */
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #f0f0f0;
+    /* halka white text */
+    background: linear-gradient(135deg, #323276, #1f1f3a);
+    /* gradient theme */
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4),
+        0 0 10px rgba(255, 255, 255, 0.2);
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+.task.swipe-out {
+    transform: translateX(120%);
+    /* right side */
+    opacity: 0;
+    transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+@media (max-width: 1024px) {
+    #mainHeading {
+        font-size: 5rem;
+    }
+
+    #taskHeading {
+        font-size: 2.5rem;
+    }
+}
+
+/* Mobile screens */
+@media (max-width: 768px) {
+    #mainHeading {
+        font-size: 3rem;
+    }
+
+    #inputFields {
+        flex-direction: column;
+        /* ✅ input aur button neeche neeche */
+        gap: 0.5rem;
+    }
+
+    #inputFields input {
+        width: 100%;
+        font-size: 1.1rem;
+        padding: 1rem;
+    }
+
+    .task {
+        width: 90%;
+        /* ✅ task cards puri screen le lenge */
+        padding: 0.7rem 1rem;
+    }
+
+    .checkbox-container .tastDesc {
+        font-size: 1.2rem;
+    }
+
+    #taskHeading {
+        font-size: 2rem;
+    }
+    .taskBar {
+        flex-direction: column;   /* ✅ sab neeche neeche aayenge */
+        width: 95%;
+    }
+
+    .taskBar h2 {
+        order: -1; /* ✅ Heading upar dikhayenge */
+        font-size: 1.6rem;
+    }
+
+    .sortContainer, 
+    #taskFilter {
+        width: 100%;
+        text-align: center;
+    }
+
+    .sortContainer label {
+        font-size: 1rem;
+    }
+
+    #taskSort, #taskFilter {
+        padding: 8px;
+        font-size: 1rem;
+        width: 100%; /* ✅ mobile pe full width */
+        max-width: 100%;
+    }
+}
+
+/* Very small phones */
+@media (max-width: 480px) {
+    #mainHeading {
+        font-size: 2.2rem;
+    }
+
+    .btn {
+        width: 2rem;
+        height: 2rem;
+        font-size: 0.9rem;
+    }
+
+    #tasks {
+        height: 15rem;
+    }
+
+    .task {
+        width: 100%;
+    }
+}
